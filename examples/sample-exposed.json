@@ -1,0 +1,41 @@
+{
+  "organization": "Example Organization",
+  "signing_pipelines": [
+    {
+      "id": "signing-pipeline-1",
+      "criticality": "critical",
+      "signing_algorithms_inventoried": false,
+      "hsm_pqc_support": true,
+      "dual_signing_supported": false,
+      "timestamping_applied": true,
+      "verifier_readiness_tested": false,
+      "key_ceremony_documented": true,
+      "revocation_path_tested": false,
+      "migration_timeline_documented": true
+    },
+    {
+      "id": "signing-pipeline-2",
+      "criticality": "high",
+      "signing_algorithms_inventoried": true,
+      "hsm_pqc_support": false,
+      "dual_signing_supported": true,
+      "timestamping_applied": false,
+      "verifier_readiness_tested": true,
+      "key_ceremony_documented": false,
+      "revocation_path_tested": true,
+      "migration_timeline_documented": false
+    },
+    {
+      "id": "signing-pipeline-3",
+      "criticality": "medium",
+      "signing_algorithms_inventoried": false,
+      "hsm_pqc_support": true,
+      "dual_signing_supported": false,
+      "timestamping_applied": true,
+      "verifier_readiness_tested": false,
+      "key_ceremony_documented": true,
+      "revocation_path_tested": false,
+      "migration_timeline_documented": true
+    }
+  ]
+}

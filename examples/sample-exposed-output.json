@@ -1,0 +1,125 @@
+{
+  "tool": "quantum-safe-code-signing-migration-checker",
+  "version": "1.0.0",
+  "title": "Quantum Safe Code Signing Migration Checker",
+  "organization": "Example Organization",
+  "score": 47.7,
+  "grade": "D",
+  "verdict": "UNGUARDED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "signing-pipeline-1",
+      "score": 44.0,
+      "label": "critical"
+    },
+    {
+      "id": "signing-pipeline-2",
+      "score": 56.0,
+      "label": "high"
+    },
+    {
+      "id": "signing-pipeline-3",
+      "score": 44.0,
+      "label": "medium"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "subject": "signing-pipeline-1",
+      "id": "signing_algorithms_inventoried",
+      "title": "Signing algorithms not inventoried",
+      "detail": "Unknown classical signatures cannot be migrated.",
+      "fix": "Inventory every signing key, algorithm and consumer."
+    },
+    {
+      "severity": "critical",
+      "subject": "signing-pipeline-2",
+      "id": "hsm_pqc_support",
+      "title": "HSM lacks post-quantum support",
+      "detail": "Keys that cannot move block the whole pipeline.",
+      "fix": "Confirm HSM firmware supports ML-DSA or hybrid signing."
+    },
+    {
+      "severity": "critical",
+      "subject": "signing-pipeline-3",
+      "id": "signing_algorithms_inventoried",
+      "title": "Signing algorithms not inventoried",
+      "detail": "Unknown classical signatures cannot be migrated.",
+      "fix": "Inventory every signing key, algorithm and consumer."
+    },
+    {
+      "severity": "high",
+      "subject": "signing-pipeline-1",
+      "id": "dual_signing_supported",
+      "title": "Dual signing not supported",
+      "detail": "Transition needs classical plus post-quantum signatures together.",
+      "fix": "Support dual signing during the migration window."
+    },
+    {
+      "severity": "high",
+      "subject": "signing-pipeline-1",
+      "id": "verifier_readiness_tested",
+      "title": "Verifier readiness not tested",
+      "detail": "Customers on old verifiers reject new signatures.",
+      "fix": "Test verification across supported platform versions."
+    },
+    {
+      "severity": "high",
+      "subject": "signing-pipeline-2",
+      "id": "timestamping_applied",
+      "title": "Signatures not timestamped",
+      "detail": "Without trusted time, old signatures age into doubt.",
+      "fix": "Apply RFC 3161 timestamping to every release."
+    },
+    {
+      "severity": "high",
+      "subject": "signing-pipeline-3",
+      "id": "dual_signing_supported",
+      "title": "Dual signing not supported",
+      "detail": "Transition needs classical plus post-quantum signatures together.",
+      "fix": "Support dual signing during the migration window."
+    },
+    {
+      "severity": "high",
+      "subject": "signing-pipeline-3",
+      "id": "verifier_readiness_tested",
+      "title": "Verifier readiness not tested",
+      "detail": "Customers on old verifiers reject new signatures.",
+      "fix": "Test verification across supported platform versions."
+    },
+    {
+      "severity": "medium",
+      "subject": "signing-pipeline-1",
+      "id": "revocation_path_tested",
+      "title": "Revocation path not tested",
+      "detail": "Compromised signing keys need a rehearsed kill path.",
+      "fix": "Test revocation and re-signing of shipped artifacts."
+    },
+    {
+      "severity": "medium",
+      "subject": "signing-pipeline-2",
+      "id": "key_ceremony_documented",
+      "title": "Key ceremony not documented",
+      "detail": "Undocumented ceremonies weaken trust in new roots.",
+      "fix": "Document and witness the post-quantum key ceremony."
+    },
+    {
+      "severity": "medium",
+      "subject": "signing-pipeline-3",
+      "id": "revocation_path_tested",
+      "title": "Revocation path not tested",
+      "detail": "Compromised signing keys need a rehearsed kill path.",
+      "fix": "Test revocation and re-signing of shipped artifacts."
+    },
+    {
+      "severity": "low",
+      "subject": "signing-pipeline-2",
+      "id": "migration_timeline_documented",
+      "title": "Migration timeline not documented",
+      "detail": "Undated signing migration slips past platform deadlines.",
+      "fix": "Document phases, owners and dates."
+    }
+  ]
+}

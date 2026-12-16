@@ -1,0 +1,50 @@
+Quantum Safe Code Signing Migration Checker
+===========================================
+Organization: Example Organization
+Score: 47.7/100  Grade: D  Verdict: UNGUARDED
+Items assessed: 3  Findings: 12
+
+Item scores:
+  - signing-pipeline-1: 44.0/100 (critical)
+  - signing-pipeline-2: 56.0/100 (high)
+  - signing-pipeline-3: 44.0/100 (medium)
+
+Findings (most severe first):
+[CRITICAL] signing-pipeline-1: Signing algorithms not inventoried
+  Unknown classical signatures cannot be migrated.
+  Fix: Inventory every signing key, algorithm and consumer.
+[CRITICAL] signing-pipeline-2: HSM lacks post-quantum support
+  Keys that cannot move block the whole pipeline.
+  Fix: Confirm HSM firmware supports ML-DSA or hybrid signing.
+[CRITICAL] signing-pipeline-3: Signing algorithms not inventoried
+  Unknown classical signatures cannot be migrated.
+  Fix: Inventory every signing key, algorithm and consumer.
+[HIGH] signing-pipeline-1: Dual signing not supported
+  Transition needs classical plus post-quantum signatures together.
+  Fix: Support dual signing during the migration window.
+[HIGH] signing-pipeline-1: Verifier readiness not tested
+  Customers on old verifiers reject new signatures.
+  Fix: Test verification across supported platform versions.
+[HIGH] signing-pipeline-2: Signatures not timestamped
+  Without trusted time, old signatures age into doubt.
+  Fix: Apply RFC 3161 timestamping to every release.
+[HIGH] signing-pipeline-3: Dual signing not supported
+  Transition needs classical plus post-quantum signatures together.
+  Fix: Support dual signing during the migration window.
+[HIGH] signing-pipeline-3: Verifier readiness not tested
+  Customers on old verifiers reject new signatures.
+  Fix: Test verification across supported platform versions.
+[MEDIUM] signing-pipeline-1: Revocation path not tested
+  Compromised signing keys need a rehearsed kill path.
+  Fix: Test revocation and re-signing of shipped artifacts.
+[MEDIUM] signing-pipeline-2: Key ceremony not documented
+  Undocumented ceremonies weaken trust in new roots.
+  Fix: Document and witness the post-quantum key ceremony.
+[MEDIUM] signing-pipeline-3: Revocation path not tested
+  Compromised signing keys need a rehearsed kill path.
+  Fix: Test revocation and re-signing of shipped artifacts.
+[LOW] signing-pipeline-2: Migration timeline not documented
+  Undated signing migration slips past platform deadlines.
+  Fix: Document phases, owners and dates.
+
+Note: declared-data audit only. Verify declarations against the live system before acting.

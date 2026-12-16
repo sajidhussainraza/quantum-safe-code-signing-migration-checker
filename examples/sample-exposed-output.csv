@@ -1,0 +1,13 @@
+severity,subject,finding_id,title,detail,fix,score,grade,verdict
+critical,signing-pipeline-1,signing_algorithms_inventoried,Signing algorithms not inventoried,Unknown classical signatures cannot be migrated.,"Inventory every signing key, algorithm and consumer.",47.7,D,UNGUARDED
+critical,signing-pipeline-2,hsm_pqc_support,HSM lacks post-quantum support,Keys that cannot move block the whole pipeline.,Confirm HSM firmware supports ML-DSA or hybrid signing.,47.7,D,UNGUARDED
+critical,signing-pipeline-3,signing_algorithms_inventoried,Signing algorithms not inventoried,Unknown classical signatures cannot be migrated.,"Inventory every signing key, algorithm and consumer.",47.7,D,UNGUARDED
+high,signing-pipeline-1,dual_signing_supported,Dual signing not supported,Transition needs classical plus post-quantum signatures together.,Support dual signing during the migration window.,47.7,D,UNGUARDED
+high,signing-pipeline-1,verifier_readiness_tested,Verifier readiness not tested,Customers on old verifiers reject new signatures.,Test verification across supported platform versions.,47.7,D,UNGUARDED
+high,signing-pipeline-2,timestamping_applied,Signatures not timestamped,"Without trusted time, old signatures age into doubt.",Apply RFC 3161 timestamping to every release.,47.7,D,UNGUARDED
+high,signing-pipeline-3,dual_signing_supported,Dual signing not supported,Transition needs classical plus post-quantum signatures together.,Support dual signing during the migration window.,47.7,D,UNGUARDED
+high,signing-pipeline-3,verifier_readiness_tested,Verifier readiness not tested,Customers on old verifiers reject new signatures.,Test verification across supported platform versions.,47.7,D,UNGUARDED
+medium,signing-pipeline-1,revocation_path_tested,Revocation path not tested,Compromised signing keys need a rehearsed kill path.,Test revocation and re-signing of shipped artifacts.,47.7,D,UNGUARDED
+medium,signing-pipeline-2,key_ceremony_documented,Key ceremony not documented,Undocumented ceremonies weaken trust in new roots.,Document and witness the post-quantum key ceremony.,47.7,D,UNGUARDED
+medium,signing-pipeline-3,revocation_path_tested,Revocation path not tested,Compromised signing keys need a rehearsed kill path.,Test revocation and re-signing of shipped artifacts.,47.7,D,UNGUARDED
+low,signing-pipeline-2,migration_timeline_documented,Migration timeline not documented,Undated signing migration slips past platform deadlines.,"Document phases, owners and dates.",47.7,D,UNGUARDED

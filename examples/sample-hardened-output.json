@@ -1,0 +1,28 @@
+{
+  "tool": "quantum-safe-code-signing-migration-checker",
+  "version": "1.0.0",
+  "title": "Quantum Safe Code Signing Migration Checker",
+  "organization": "Example Organization",
+  "score": 100.0,
+  "grade": "A",
+  "verdict": "HARDENED",
+  "item_count": 3,
+  "details": [
+    {
+      "id": "signing-pipeline-1",
+      "score": 100.0,
+      "label": "critical"
+    },
+    {
+      "id": "signing-pipeline-2",
+      "score": 100.0,
+      "label": "high"
+    },
+    {
+      "id": "signing-pipeline-3",
+      "score": 100.0,
+      "label": "medium"
+    }
+  ],
+  "findings": []
+}
